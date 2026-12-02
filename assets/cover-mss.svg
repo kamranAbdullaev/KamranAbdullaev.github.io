@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="t">
+  <title id="t">MSS Hauling. Freight transport illustration.</title>
+  <defs>
+    <pattern id="rib" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M1 0v15" stroke="#f7a377" stroke-width="2"/><path d="M5 0v15" stroke="#a94328" stroke-width="1.6"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#762918"/></pattern>
+    <pattern id="lines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0v12" stroke="#f8a278" stroke-width="3"/></pattern>
+    <g id="wheel"><circle r="29" fill="#302723"/><circle r="21" fill="none" stroke="#77635a" stroke-width="1.5"/><circle r="13" fill="#c8aa91"/><circle r="8" fill="#685751"/><circle r="3.5" fill="#302723"/></g>
+  </defs>
+  <path fill="#ed7144" d="M0 0h840v490H0z"/>
+  <path fill="url(#dots)" opacity=".34" d="M0 0h840v490H0z"/>
+  <path d="m430 -22 410 0v285L0 415v-56Z" fill="#f78c5a"/>
+  <path d="m0 356 840-149v34L0 391z" fill="url(#lines)" opacity=".8"/>
+  <g transform="translate(49 101) rotate(-6 350 160)">
+    <g stroke="#4c3128" stroke-linejoin="round">
+      <path d="M5 46 34 31h444l-18 15z" fill="#f6c8a4" stroke-width="3"/>
+      <path d="M460 46 478 31v160l-18 20z" fill="#b6472a" stroke-width="3"/>
+      <path d="M5 46h455v165H5z" fill="#dc6339" stroke-width="3.5"/>
+      <path d="M12 55h441v145H12z" fill="url(#rib)" stroke="none"/>
+      <path d="M4 51h456m-456 154h455" stroke="#5e352a" stroke-width="3"/>
+      <path d="M18 212h444v10H18z" fill="#483831" stroke-width="2"/>
+      <path d="M12 224h529v10H12z" fill="#3a2e29"/>
+      <path d="M185 231h39v20h-39zm139-5h7v27h-7z" fill="#926248"/>
+      <path d="M478 124q2-14 15-19l36-11 41 11 17 42 30 12q12 7 11 24v38h-150z" fill="#f6ae79" stroke-width="3.5"/>
+      <path d="m493 120 34-11v36l-35 3zm42-10 26 4 13 34-39-3z" fill="#423934" stroke-width="1.8"/>
+      <path d="m479 157 49-3v49l-48 6z" fill="#ee8557" stroke-width="2"/>
+      <path d="M540 156v47m11-45 34 5m-34 4 36 5" fill="none" stroke="#944a32" stroke-width="2"/>
+      <path d="M492 166h12" stroke-width="4"/>
+      <path d="M592 179h31v12h-31z" fill="#fcdbac" stroke-width="2"/>
+      <path d="M474 212h158v15H474z" fill="#624738" stroke-width="2.5"/>
+      <path d="M456 109h11v63h-11z" fill="#644736"/><path d="M457 103h11v7h-11z" fill="#e9ae87"/>
+      <path d="M474 198h45v8h-45" fill="#faad78"/>
+    </g>
+    <g fill="#ffe5bd" font-family="Arial,Helvetica,sans-serif" font-weight="900"><text x="22" y="173" font-size="125" letter-spacing="-11">MSS</text></g>
+    <path fill="#ffe5bd" d="m294 86 28 0-34 61h-28zm41 0h16l-34 61h-16z"/>
+    <g fill="#4d342a" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5"><text x="376" y="78">HAULING</text></g>
+    <use href="#wheel" x="58" y="230"/><use href="#wheel" x="124" y="230"/><use href="#wheel" x="469" y="230"/><use href="#wheel" x="588" y="230"/>
+    <path d="m-103 254 109-1m-87 8h135m85 7h264m144 0h143" fill="none" stroke="#8a412d" stroke-width="2"/>
+  </g>
+  <g fill="#4a2c24" font-family="Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="2" font-size="12"><text x="30" y="36">MSS HAULING</text><text x="810" y="455" text-anchor="end">ROAD FREIGHT</text></g>
+  <g fill="#512d22" transform="translate(31 440)" ><path d="M0 0h3v16H0zm6 0h1v16H6zm5 0h5v16h-5zm9 0h2v16h-2zm6 0h3v16h-3zm7 0h1v16h-1zm5 0h6v16h-6zm10 0h3v16h-3zm7 0h2v16h-2zm5 0h5v16h-5z"/></g>
+</svg>

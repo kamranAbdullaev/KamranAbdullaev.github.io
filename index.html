@@ -1,46 +1,135 @@
-﻿<!DOCTYPE html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Гонки</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="game">
-      <header class="hud">
-        <div class="hud__title">Гонка по шоссе</div>
-        <div class="hud__stats">
-          <div>Счет: <span id="score">0</span></div>
-          <div>Скорость: <span id="speed">1</span></div>
-          <div>Рекорд: <span id="best">0</span></div>
-        </div>
-        <div class="hud__controls">Стрелки ← → или A / D. Пробел — пауза. Enter — старт/рестарт.</div>
-      </header>
-
-      <div class="road" id="road">
-        <div class="lane lane--left"></div>
-        <div class="lane lane--right"></div>
-        <div class="car" id="car"></div>
-      </div>
-
-      <div class="overlay" id="overlay">
-        <div class="overlay__card">
-          <div class="overlay__title" id="overlayTitle">Нажми Enter</div>
-          <div class="overlay__text" id="overlayText">Уклоняйся от машин и набирай очки.</div>
-        </div>
-      </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a17">
+  <meta name="description" content="Kamran Abdullaev builds websites and fleet products and leads delivery at IDROCK. Explore his work and discuss a front-end or product project.">
+  <meta property="og:title" content="Kamran Abdullaev — Front-end developer &amp; product lead">
+  <meta property="og:description" content="Web engineering, fleet technology and product delivery. Explore selected work and discuss a project with Kamran.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kamranabdullaev.github.io/">
+  <meta property="og:image" content="https://kamranabdullaev.github.io/assets/kamran.webp">
+  <link rel="canonical" href="https://kamranabdullaev.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+  <title>Kamran Abdullaev — Front-end developer &amp; product lead</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Kamran Abdullaev, home"><img src="assets/mark.svg" width="38" height="38" alt=""><span>Kamran Abdullaev</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="nav-action" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-
-    <div class="select" id="select">
-      <div class="select__card">
-        <div class="select__title">Выбор машины</div>
-        <div class="select__list" id="carList"></div>
-        <button class="select__start" id="startBtn" disabled>Начать</button>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="discipline"><span aria-hidden="true"></span> Front-end developer &amp; product lead</p>
+          <h1 id="hero-title"><span>From roadmap</span><em>to rollout.</em></h1>
+          <p class="intro-copy">I’m Kamran Abdullaev. I build websites for logistics businesses, shape fleet tools for dispatchers, and lead product delivery at IDROCK.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://t.me/mssProjectManager">Discuss a project <span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="portrait-stage">
+          <svg aria-hidden="true" class="route-print" viewBox="0 0 570 520" fill="none">
+            <defs><pattern id="plot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#859173" opacity=".45"/></pattern></defs>
+            <rect x="19" y="9" width="540" height="499" fill="url(#plot)"/>
+            <g stroke="#69715e" stroke-width="1"><path d="M8 105h93l67 64h71l87 87h109l95 100h32M0 109h100l67 65h69l89 87h108l101 104h27M171 11v62l45 44v47M450 485v-27l49-51v-33l68-69M457 486v-27l48-50v-34l65-65"/><path d="M6 368h61l48-50h85l93-92h62l124-121h90" stroke-dasharray="4 5"/></g>
+            <g stroke="#c5e977" stroke-width="2"><path d="M2 407h49l63-65h83l83-88h73l127-126h76" /><circle cx="50" cy="407" r="5" fill="#171a17"/><circle cx="480" cy="128" r="5" fill="#171a17"/></g>
+          </svg>
+          <div class="portrait-carrier">
+            <figure class="portrait-print">
+              <div class="portrait-window"><img src="assets/kamran.webp" alt="Kamran with a project plan in front of a roadmap board" width="1023" height="1063" fetchpriority="high"></div>
+              <figcaption><span>Kamran Abdullaev</span><span class="location"><i aria-hidden="true"></i> Uzbekistan</span></figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="wrap hero-foot">
+        <a href="#work"><span class="down-tick" aria-hidden="true">↓</span> Selected projects</a>
+        <button class="motion-switch" type="button" aria-pressed="true" hidden><span class="toggle-track" aria-hidden="true"></span> Motion</button>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <section class="work-section" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="work-heading">Selected work<span class="punct">.</span></h2><p>From a dispatcher’s search screen to a carrier’s front door on the web.</p></div>
+        <article class="feature">
+          <a href="work/idrock/" class="feature-art art-link" aria-label="Read the IDROCK project"><img src="assets/cover-idrock.svg" width="840" height="490" alt="" decoding="async"></a>
+          <div class="feature-copy">
+            <p class="category">Logistics technology</p>
+            <h3><a href="work/idrock/">IDROCK</a></h3>
+            <p>I lead product delivery for a logistics platform. One piece you can try is AutoBook’s search animation, an interaction I built for the load-search experience.</p>
+            <div class="work-actions"><a class="button button-dark" href="work/idrock/">Read project <span class="button-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://idrock-auto-book-search-animation.vercel.app">Try the prototype <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <div class="project-grid">
+          <article class="project">
+            <a class="project-link" href="work/mss-hauling/">
+              <div class="project-art art-link"><img loading="lazy" src="assets/cover-mss.svg" width="840" height="490" alt="" decoding="async"></div>
+              <div class="project-title"><h3>MSS Hauling</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            </a>
+            <p class="category">Front-end development</p>
+            <p>A responsive corporate website that gives a carrier’s services a clear place to live online.</p>
+          </article>
+          <article class="project">
+            <a class="project-link" href="work/veymile/">
+              <div class="project-art art-link"><img loading="lazy" src="assets/cover-vey.svg" width="840" height="490" alt="" decoding="async"></div>
+              <div class="project-title"><h3>Veymile</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            </a>
+            <p class="category">Product ownership</p>
+            <p>A fleet-tracking MVP that connects the driver’s mobile experience with a dispatcher’s view on the web.</p>
+          </article>
+          <article class="project">
+            <a class="project-link" href="work/ai-saas/">
+              <div class="project-art art-link"><img loading="lazy" src="assets/cover-ai.svg" width="840" height="490" alt="" decoding="async"></div>
+              <div class="project-title"><h3>AI SaaS</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            </a>
+            <p class="category">Product discovery</p>
+            <p>An early exploration of which steps in a workflow are worth handing to an AI assistant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="wrap about-grid">
+        <div><p class="category">About me</p><h2 id="about-heading">Where I can <br><em>help.</em></h2></div>
+        <div class="about-body">
+          <p class="about-lead">I work on both sides of a product decision. At IDROCK I coordinate delivery. At Veymile I own the direction. On the web I write the front end myself.</p>
+          <dl class="services">
+            <div><dt>Web development</dt><dd>Responsive sites and interfaces built with React, JavaScript and CSS. I work on the details people notice when they scroll, tap or navigate by keyboard.</dd></div>
+            <div><dt>Product direction</dt><dd>I turn an operational problem into a focused MVP, decide what belongs in the first release, and map what comes next.</dd></div>
+            <div><dt>Project delivery</dt><dd>I connect product priorities to the team’s day-to-day work, from planning and coordination through quality checks.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="wrap contact-grid">
+        <div><h2 id="contact-heading">Let’s talk<br><em>projects.</em></h2><p>Tell me who it’s for, what you want to build, and where you could use a hand.</p></div>
+        <form action="https://t.me/mssProjectManager" method="get">
+          <label for="project-brief">Your project <span>(optional)</span></label>
+          <textarea id="project-brief" name="text" maxlength="1200" rows="3" placeholder="I’m looking for help with…"></textarea>
+          <button class="button button-dark" type="submit">Continue in Telegram <span class="button-arrow" aria-hidden="true">↗</span></button>
+          <p class="form-note">You can review your message before sending.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Kamran Abdullaev</span></a>
+    <nav aria-label="More links"><a href="https://github.com/kamranAbdullaev">GitHub</a><a href="https://www.linkedin.com/in/kamran-abdullaev/">LinkedIn</a><a href="https://www.instagram.com/kamran_abdullaev_/">Instagram</a><a href="race/" lang="en">Racing game</a></nav>
+  </div></footer>
+</body>
 </html>

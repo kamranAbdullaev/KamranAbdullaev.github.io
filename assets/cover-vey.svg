@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="t">
+  <title id="t">Veymile. A fleet route plotted on a street map.</title>
+  <defs>
+    <pattern id="neighborhood" x="4" y="14" width="54" height="41" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)"><rect x="2" y="2" width="50" height="37" rx="4" fill="#21436a" stroke="#334f70" stroke-width="1.1"/><path d="M18 3v35m18-35v35M2 22h48" stroke="#2c496a" stroke-width=".9"/></pattern>
+    <g id="avenues" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m-45 272 228-93 35-38 225-86 98 3 183-77M-20 425l307-119 55-65 230-81 254-13M99-25l141 290 68 112 130 149m68-564L352 149 255 233 78 314l-90 75M589-10l-8 80 24 120 43 95 111 134 97 57m-858-99 147 17 166 11 56 36 48 59M327-14l72 125 107 94 68 125 102 141"/><path d="m147 510 112-184 171-43 97-67 83 6 78 59 161-2m-904-91 251-82 94-40 72-81m218 507 22-94 66-60 81-35 154-24"/></g>
+    <pattern id="grid" width="84" height="84" patternUnits="userSpaceOnUse"><path d="M.5 0v84m0-83.5h84" stroke="#a1c3dd" opacity=".09" fill="none"/></pattern>
+  </defs>
+  <path fill="#1a3656" d="M0 0h840v490H0z"/>
+  <path fill="url(#neighborhood)" d="M0 0h840v490H0z"/>
+  <path d="M-25-8q156 42 230 112t160 124q104 54 162 160t127 123h-62q-41-29-99-121T334 255Q230 202 167 133T-25 30z" fill="#142c49"/>
+  <use href="#avenues" stroke="#142e4c" stroke-width="8"/><use href="#avenues" stroke="#54728e" stroke-width="2.5"/>
+  <path fill="url(#grid)" d="M0 0h840v490H0z"/>
+  <path d="m106 362 143-54q9-3 14-11l37-55q5-7 15-10l111-39q11-4 18-14l29-47q4-6 13-9l115-37" fill="none" stroke="#101f37" stroke-linecap="round" stroke-width="11"/>
+  <path d="m106 362 143-54q9-3 14-11l37-55q5-7 15-10l111-39q11-4 18-14l29-47q4-6 13-9l115-37" fill="none" stroke="#86fbe1" stroke-linecap="round" stroke-width="5"/>
+  <g fill="#182e47" stroke="#afedea"><circle cx="106" cy="362" r="14" stroke-width="2.5"/><circle cx="106" cy="362" r="5" fill="#b2ffe8" stroke="none"/><circle cx="601" cy="86" r="14" stroke-width="2.5"/><circle cx="601" cy="86" r="4.5" fill="#b2ffe8" stroke="none"/></g>
+  <g transform="translate(373 213) rotate(68)"><circle r="46" fill="#76ffe3" opacity=".09"/><circle r="32" fill="#76ffe3" opacity=".13"/><circle r="19" fill="#b7fff0"/><path d="m0-12 9 20-9-4-9 4z" fill="#244d64"/></g>
+  <g font-family="Arial,Helvetica,sans-serif"><text x="32" y="61" fill="#e3fcfd" font-size="46" font-weight="700" letter-spacing="-2.5">Veymile</text><g fill="#c9dfeb" font-weight="700" letter-spacing="2" font-size="11"><text x="39" y="454">FLEET TRACKING</text><text x="625" y="90">DISPATCH</text><text x="130" y="368">DRIVER</text></g></g>
+  <g transform="translate(779 435)" stroke="#cde9ed" stroke-width="1" fill="none"><circle r="22"/><path d="M0-31v10M0 21v9m-31-30h10m42 0h10"/><path d="m-8 6 11-17-2 19-4-4z" fill="#b7eaea"/></g>
+</svg>

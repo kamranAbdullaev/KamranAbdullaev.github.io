@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="t">
+  <title id="t">IDROCK. A set of dispatch tickets.</title>
+  <defs>
+    <pattern id="paper" width="6" height="6" patternUnits="userSpaceOnUse"><path stroke="#8482b6" opacity=".27" d="M1 3h1m2-2h1m-1 4h1"/></pattern>
+    <pattern id="perfs" width="13" height="20" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="10" r="2.6" fill="#8e8bb3"/></pattern>
+    <pattern id="bars" width="43" height="44" patternUnits="userSpaceOnUse"><path fill="#29314c" d="M0 0h2v44H0zm4 0h4v44H4zm6 0h1v44h-1zm4 0h6v44h-6zm9 0h3v44h-3zm7 0h2v44h-2zm4 0h5v44h-5z"/></pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M2 0v9" stroke="#464670" stroke-width="4"/></pattern>
+  </defs>
+  <path fill="#a4a2ce" d="M0 0h840v490H0z"/><path fill="url(#paper)" d="M0 0h840v490H0z"/>
+  <g transform="translate(241 83) rotate(14 240 140)">
+    <path d="M0 0h489v283H0z" fill="#7879a8"/>
+    <path d="M0 0h489v253H0z" fill="#575b85"/>
+    <path d="M19 21h449v210H19z" fill="none" stroke="#a8a9d0"/>
+    <text x="35" y="56" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#d9dced" font-weight="700" letter-spacing="2">OPERATIONS COPY</text>
+    <path d="M337 185h124v30H337z" fill="url(#hatch)"/>
+  </g>
+  <g transform="translate(117 97) rotate(-8 268 139)">
+    <path d="M6 8h546v109a17 17 0 0 0 0 34v115H6V151a17 17 0 0 0 0-34z" fill="#595878" opacity=".45"/>
+    <path d="M0 0h546v109a17 17 0 0 0 0 34v115H0V143a17 17 0 0 0 0-34z" fill="#eceaf6"/>
+    <path d="M0 0h546v19H0z" fill="url(#perfs)"/>
+    <g fill="#29314c" font-family="Arial,Helvetica,sans-serif">
+      <text x="26" y="48" font-size="13" letter-spacing="2.7" font-weight="700">FREIGHT OPERATIONS</text>
+      <text x="21" y="117" font-size="76" letter-spacing="-5" font-weight="800">IDROCK</text>
+      <text x="27" y="166" font-size="10" letter-spacing="1.6">PICKUP</text><text x="170" y="166" font-size="10" letter-spacing="1.6">DELIVERY</text>
+      <text x="25" y="198" font-size="23" letter-spacing="-.9" font-weight="700">Dispatch</text><text x="168" y="198" font-size="23" letter-spacing="-.9" font-weight="700">Handoff</text>
+      <text x="26" y="237" font-size="10" font-weight="700" letter-spacing="1.6">LOAD ASSIGNMENT</text>
+    </g>
+    <path d="M26 137h367m-367 75h367" fill="none" stroke="#9596a5"/>
+    <path d="M122 190h24m-7-6 7 6-7 6" fill="none" stroke="#686a8c" stroke-width="2"/>
+    <path d="M412 22v230" stroke="#89889f" stroke-width="1.7" stroke-dasharray="3 4"/>
+    <g transform="translate(428 37)" fill="#29314c">
+      <path d="M1 1h96v67H1z" fill="#c0bddc"/>
+      <path d="m13 51 22-36h12L25 51zm22 0 22-36h12L47 51zm22 0 22-36h10L67 51z"/>
+      <path d="M2 90h91v38H2z" fill="url(#bars)"/>
+      <g transform="translate(47 163) rotate(-7)" stroke="#464e78" fill="none"><circle r="32" stroke-width="2.5"/><circle r="26" stroke-width="1" stroke-dasharray="2.3 3"/><path d="m-13 0 9 8 17-17" stroke-width="4"/></g>
+    </g>
+  </g>
+  <g fill="#3a3c5c" font-family="Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="2" font-size="12"><text x="30" y="36">IDROCK</text><text x="810" y="455" text-anchor="end">DISPATCH OPERATIONS</text></g>
+</svg>
