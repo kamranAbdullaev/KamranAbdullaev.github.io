@@ -40,34 +40,109 @@
   }
 
   const system = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const toggle = document.querySelector(".motion-switch");
   const horizon = document.querySelector(".horizon");
   const opening = document.querySelector(".hero");
+  const heroCopy = document.querySelector(".hero-inner");
+  const workFrame = document.querySelector(".work-frame");
+  const belt = document.querySelector(".tool-belt");
+  const beltSwitch = document.querySelector(".belt-switch");
   const key = "kamran-portfolio-motion";
   let preference;
   let enabled = false;
-  let visible = true;
   let frame = 0;
+  let heroHeight = 1;
+  let heroVisible = true;
+  let beltVisible = false;
+  let beltPaused = false;
   let reveals;
 
-  try { preference = localStorage.getItem(key); } catch { /* Private browsing can disable storage. */ }
+  try { preference = localStorage.getItem(key); } catch { /* Storage is optional. */ }
 
-  function requestDepth() {
-    if (!enabled || !visible || !horizon || frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const drift = Math.min(39, Math.max(0, window.scrollY) * .075);
-      horizon.style.transform = 'translate3d(0,' + drift.toFixed(1) + 'px,0)';
+  // The moving copy holds no links. Assistive technology reads the original list once.
+  if (belt) {
+    const duplicate = belt.firstElementChild.cloneNode(true);
+    duplicate.setAttribute("aria-hidden", "true");
+    belt.append(duplicate);
+  }
+  function syncBelt() {
+    if (!belt) return;
+    belt.dataset.playing = String(enabled && !beltPaused && beltVisible && !document.hidden);
+    beltSwitch.hidden = !enabled;
+    beltSwitch.setAttribute("aria-label", beltPaused ? "Play tools animation" : "Pause tools animation");
+    beltSwitch.firstElementChild.textContent = beltPaused ? "▶" : "Ⅱ";
+  }
+  beltSwitch?.addEventListener("click", () => {
+    beltPaused = !beltPaused;
+    syncBelt();
+  });
+  document.addEventListener("visibilitychange", syncBelt);
+
+  const light = document.createElement("div");
+  light.className = "cursor-light";
+  light.setAttribute("aria-hidden", "true");
+  let pointerFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  function trackPointer(event) {
+    if (event.pointerType === "touch") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      light.style.transform = 'translate3d(' + pointerX + 'px,' + pointerY + 'px,0)';
+      light.classList.add("visible");
     });
   }
-  if ("IntersectionObserver" in window) {
-    if (opening) {
-      const visibility = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        requestDepth();
-      });
-      visibility.observe(opening);
+  function hideLight() { light.classList.remove("visible"); }
+  function syncPointer() {
+    if (enabled && finePointer.matches) {
+      if (!light.isConnected) document.body.append(light);
+      window.addEventListener("pointermove", trackPointer, {passive:true});
+      document.documentElement.addEventListener("pointerleave", hideLight);
+      window.addEventListener("blur", hideLight);
+    } else {
+      window.removeEventListener("pointermove", trackPointer);
+      document.documentElement.removeEventListener("pointerleave", hideLight);
+      window.removeEventListener("blur", hideLight);
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      hideLight();
+      light.remove();
     }
+  }
+
+  function drawScene() {
+    frame = 0;
+    const fraction = Math.max(0, Math.min(1, window.scrollY / heroHeight));
+    const mobile = window.innerWidth <= 720;
+    const distance = mobile ? 42 : 100;
+    heroCopy.style.transform = 'translate3d(0,' + (fraction * distance).toFixed(1) + 'px,0)';
+    heroCopy.style.opacity = String(1 - Math.min(1, Math.max(0, (fraction - .09) / .75)));
+    horizon.style.transform = 'translate3d(0,' + (fraction * (mobile ? 64 : 118)).toFixed(1) + 'px,0) rotate(' + (fraction * 6).toFixed(2) + 'deg)';
+    const tilt = (1 - fraction) * (mobile ? 3 : 9);
+    workFrame.style.transform = 'perspective(1300px) rotateX(' + tilt.toFixed(2) + 'deg) scale(' + (.982 + fraction * .018).toFixed(4) + ')';
+  }
+  function requestScene() {
+    if (!opening || !enabled || frame) return;
+    frame = requestAnimationFrame(drawScene);
+  }
+  function onScroll() { if (heroVisible) requestScene(); }
+  function measureScene() {
+    if (opening) heroHeight = Math.max(1, opening.offsetHeight * .9);
+    requestScene();
+  }
+  if ("IntersectionObserver" in window) {
+    if (opening) new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      requestScene();
+    }).observe(opening);
+    if (belt) new IntersectionObserver(([entry]) => {
+      beltVisible = entry.isIntersecting;
+      syncBelt();
+    }).observe(belt);
     reveals = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (enabled && entry.isIntersecting) {
@@ -76,7 +151,7 @@
         }
       }
     }, {threshold: .12});
-  }
+  } else { beltVisible = true; }
   function applyMotion() {
     enabled = !system.matches && preference !== "off";
     document.documentElement.dataset.motion = enabled ? "on" : "off";
@@ -84,15 +159,22 @@
       toggle.hidden = system.matches;
       toggle.setAttribute("aria-pressed", String(enabled));
     }
+    syncPointer();
+    syncBelt();
     if (enabled) {
-      if (horizon) window.addEventListener("scroll", requestDepth, {passive: true});
+      if (opening) {
+        window.addEventListener("scroll", onScroll, {passive: true});
+        window.addEventListener("resize", measureScene, {passive: true});
+        measureScene();
+      }
       for (const element of document.querySelectorAll("[data-enter]:not(.just-arrived)")) reveals?.observe(element);
-      requestDepth();
     } else {
-      window.removeEventListener("scroll", requestDepth);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureScene);
       cancelAnimationFrame(frame);
       frame = 0;
-      if (horizon) horizon.style.removeProperty("transform");
+      for (const element of [horizon,heroCopy,workFrame]) element?.style.removeProperty("transform");
+      heroCopy?.style.removeProperty("opacity");
       reveals?.disconnect();
     }
   }
@@ -102,5 +184,6 @@
     applyMotion();
   });
   system.addEventListener("change", applyMotion);
+  finePointer.addEventListener("change", syncPointer);
   applyMotion();
 })();
