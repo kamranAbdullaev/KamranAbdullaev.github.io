@@ -1,83 +1,106 @@
 (() => {
-  const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const tabsBar = document.querySelector(".project-tabs");
+  if (tabsBar) {
+    const tabs = Array.from(tabsBar.querySelectorAll("[data-project]"));
+    const panels = Array.from(document.querySelectorAll("[data-panel]"));
+
+    function selectProject(index, moveFocus = false) {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute("aria-selected", String(active));
+        const panel = panels[i];
+        panel.hidden = !active;
+        panel.classList.toggle("switching", active && moveFocus);
+      });
+      if (moveFocus) tabs[index].focus({preventScroll: true});
+    }
+
+    tabsBar.setAttribute("role", "tablist");
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panels[i].id);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", () => selectProject(i, true));
+      tab.addEventListener("keydown", event => {
+        const target = {
+          ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+          ArrowRight: (i + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        selectProject(target, true);
+      });
+    });
+    selectProject(0);
+    tabsBar.hidden = false;
+  }
+
+  const system = window.matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector(".motion-switch");
-  const hero = document.querySelector(".hero");
-  const pictures = document.querySelectorAll(".project-art");
-  const storageKey = "kamran-portfolio-motion";
+  const horizon = document.querySelector(".horizon");
+  const opening = document.querySelector(".hero");
+  const key = "kamran-portfolio-motion";
   let preference;
   let enabled = false;
-  let heroVisible = true;
+  let visible = true;
   let frame = 0;
   let reveals;
 
-  try {
-    preference = localStorage.getItem(storageKey);
-  } catch {
-    // The motion switch also works when browser storage is unavailable.
-  }
+  try { preference = localStorage.getItem(key); } catch { /* Private browsing can disable storage. */ }
 
-  function drawParallax() {
-    frame = 0;
-    const offset = Math.min(Math.max(window.scrollY, 0) * .074, 34);
-    hero.style.setProperty("--portrait-drift", offset.toFixed(2) + "px");
-  }
-
-  function requestParallax() {
-    if (hero && heroVisible && enabled && !frame) {
-      frame = requestAnimationFrame(drawParallax);
-    }
-  }
-
-  if (hero && "IntersectionObserver" in window) {
-    const heroObserver = new IntersectionObserver(([entry]) => {
-      heroVisible = entry.isIntersecting;
-      requestParallax();
+  function requestDepth() {
+    if (!enabled || !visible || !horizon || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const drift = Math.min(39, Math.max(0, window.scrollY) * .075);
+      horizon.style.transform = 'translate3d(0,' + drift.toFixed(1) + 'px,0)';
     });
-    heroObserver.observe(hero);
   }
-
-  if (pictures.length && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
+    if (opening) {
+      const visibility = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        requestDepth();
+      });
+      visibility.observe(opening);
+    }
     reveals = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (isIntersecting && enabled) {
-          target.classList.add("entering");
-          reveals.unobserve(target);
+      for (const entry of entries) {
+        if (enabled && entry.isIntersecting) {
+          entry.target.classList.add("just-arrived");
+          reveals.unobserve(entry.target);
         }
       }
-    }, {threshold: .18});
+    }, {threshold: .12});
   }
-
-  function syncMotion() {
-    enabled = !systemMotion.matches && preference !== "off";
+  function applyMotion() {
+    enabled = !system.matches && preference !== "off";
     document.documentElement.dataset.motion = enabled ? "on" : "off";
     if (toggle) {
-      toggle.hidden = systemMotion.matches;
+      toggle.hidden = system.matches;
       toggle.setAttribute("aria-pressed", String(enabled));
     }
     if (enabled) {
-      if (hero) window.addEventListener("scroll", requestParallax, {passive: true});
-      for (const picture of pictures) {
-        if (!picture.classList.contains("entering")) reveals?.observe(picture);
-      }
-      requestParallax();
+      if (horizon) window.addEventListener("scroll", requestDepth, {passive: true});
+      for (const element of document.querySelectorAll("[data-enter]:not(.just-arrived)")) reveals?.observe(element);
+      requestDepth();
     } else {
-      window.removeEventListener("scroll", requestParallax);
+      window.removeEventListener("scroll", requestDepth);
       cancelAnimationFrame(frame);
       frame = 0;
+      if (horizon) horizon.style.removeProperty("transform");
       reveals?.disconnect();
-      hero?.style.removeProperty("--portrait-drift");
     }
   }
-
   toggle?.addEventListener("click", () => {
     preference = enabled ? "off" : "on";
-    try {
-      localStorage.setItem(storageKey, preference);
-    } catch {
-      // Keep the preference in memory for the current page.
-    }
-    syncMotion();
+    try { localStorage.setItem(key, preference); } catch { /* Use the in-memory preference. */ }
+    applyMotion();
   });
-  systemMotion.addEventListener("change", syncMotion);
-  syncMotion();
+  system.addEventListener("change", applyMotion);
+  applyMotion();
 })();
