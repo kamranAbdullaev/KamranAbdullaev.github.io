@@ -140,8 +140,12 @@
   const system = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const toggle = document.querySelector(".motion-switch");
-  const horizon = document.querySelector(".horizon");
   const opening = document.querySelector(".hero");
+  const stage = document.querySelector(".horizon-stage");
+  let story, storyLoad;
+  let ring, ringLoad;
+  let currentProgress = 0;
+  let abandoned = false;
   const heroCopy = document.querySelector(".hero-inner");
   const workFrame = document.querySelector(".work-frame");
   const belt = document.querySelector(".tool-belt");
@@ -211,14 +215,58 @@
     }
   }
 
+  function syncVisuals() {
+    if (!stage || abandoned) return;
+    if (enabled && !storyLoad) {
+      storyLoad = import("./scroll-story.js").then(({createScrollStory}) => {
+        if (abandoned) return;
+        story = createScrollStory(document.querySelector("main"));
+        story?.setEnabled(enabled);
+      }).catch(() => { /* All sections remain in native document flow. */ });
+    }
+    story?.setEnabled(enabled);
+    const running = enabled && heroVisible && !document.hidden;
+    stage.classList.toggle("ring-in-view", running);
+    if (!running) {
+      ring?.pause();
+      return;
+    }
+    if (ring) { ring.resume(); return; }
+    if (!ringLoad && (window.WebGL2RenderingContext || window.WebGLRenderingContext)) {
+      ringLoad = Promise.all([
+        import("./assets/vendor/three-r134/three.module.min.js"),
+        import("./hero-ring.js")
+      ]).then(([THREE, {startRing}]) => {
+        if (abandoned) return;
+        ring = startRing(stage, THREE);
+        ring?.setProgress(currentProgress);
+        if (!enabled || !heroVisible || document.hidden) ring?.pause();
+      }).catch(() => { /* The original copper horizon is the fallback. */ });
+    }
+  }
+  document.addEventListener("visibilitychange", syncVisuals);
+  window.addEventListener("pageshow", syncVisuals);
+  window.addEventListener("pagehide", event => {
+    ring?.pause();
+    if (!event.persisted) {
+      abandoned = true;
+      ring?.dispose();
+      story?.setEnabled(false);
+    }
+  });
+
   function drawScene() {
     frame = 0;
     const fraction = Math.max(0, Math.min(1, window.scrollY / heroHeight));
+    currentProgress = fraction;
+    ring?.setProgress(fraction);
     const mobile = window.innerWidth <= 720;
     const distance = mobile ? 42 : 100;
     heroCopy.style.transform = 'translate3d(0,' + (fraction * distance).toFixed(1) + 'px,0)';
     heroCopy.style.opacity = String(1 - Math.min(1, Math.max(0, (fraction - .09) / .75)));
-    horizon.style.transform = 'translate3d(0,' + (fraction * (mobile ? 64 : 118)).toFixed(1) + 'px,0) rotate(' + (fraction * 6).toFixed(2) + 'deg)';
+    const displacement = (fraction * (mobile ? 64 : 118)).toFixed(1) + "px";
+    stage.style.setProperty("--horizon-y", displacement);
+    stage.style.setProperty("--horizon-roll", (fraction * 6).toFixed(2) + "deg");
     const tilt = (1 - fraction) * (mobile ? 3 : 9);
     workFrame.style.transform = 'perspective(1300px) rotateX(' + tilt.toFixed(2) + 'deg) scale(' + (.982 + fraction * .018).toFixed(4) + ')';
   }
@@ -234,6 +282,7 @@
   if ("IntersectionObserver" in window) {
     if (opening) new IntersectionObserver(([entry]) => {
       heroVisible = entry.isIntersecting;
+      syncVisuals();
       requestScene();
     }).observe(opening);
     if (belt) new IntersectionObserver(([entry]) => {
@@ -250,6 +299,7 @@
     }
     syncPointer();
     syncBelt();
+    syncVisuals();
     if (enabled) {
       if (opening) {
         window.addEventListener("scroll", onScroll, {passive: true});
@@ -262,8 +312,11 @@
       window.removeEventListener("resize", measureScene);
       cancelAnimationFrame(frame);
       frame = 0;
-      for (const element of [horizon,heroCopy,workFrame]) element?.style.removeProperty("transform");
+      for (const element of [heroCopy,workFrame]) element?.style.removeProperty("transform");
       heroCopy?.style.removeProperty("opacity");
+      stage?.style.removeProperty("--horizon-y");
+      stage?.style.removeProperty("--horizon-roll");
+      currentProgress = 0;
       stopScenes();
     }
   }

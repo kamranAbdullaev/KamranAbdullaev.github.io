@@ -145,3 +145,8 @@
   from { opacity: 0; transform: translateY(var(--contact-rise)); }
   to { opacity: 1; transform: none; }
 }
+
+/* On the homepage the marker from the project rail now follows this same path. */
+.story-active .contact-shell .contact-signal[data-scene="signal"] { animation: none; opacity: 1 }
+.story-active .contact-shell .signal-carrier { visibility: hidden }
+.story-active .contact-shell .signal-terminal { animation: none; opacity: .65 }

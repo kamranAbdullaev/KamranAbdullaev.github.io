@@ -337,3 +337,98 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   [data-state], [data-piece], .cap-art > div { opacity: 1 !important; translate: none !important; animation: none !important }
   .project-bar { position: static }
 }
+
+/* The live torus and the photographic fallback occupy the same crop. */
+.horizon, .ring-canvas {
+  transform: translate3d(0,var(--horizon-y,0px),0) rotate(var(--horizon-roll,0deg));
+  transform-origin: 50% 122%;
+}
+.ring-canvas {
+  display: block;
+  position: absolute;
+  top: -1vw;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600/628;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom,#000 65%,transparent 99%);
+}
+.ring-ready .horizon { visibility: hidden }
+@media (prefers-reduced-motion:no-preference) {
+  .ring-ready .horizon { transition: visibility 0s linear .32s }
+  .ring-ready .ring-canvas { animation: ring-in .32s ease-out both }
+  @keyframes ring-in { from { opacity: 0 } to { opacity: 1 } }
+  html[data-motion="on"] .ring-in-view:not(.ring-ready) .horizon {
+    animation: copper-sway 7.2s ease-in-out infinite alternate;
+  }
+  @keyframes copper-sway {
+    from { rotate: -1.3deg; scale: 1.003 }
+    to { rotate: 1.8deg; scale: 1.025 }
+  }
+}
+
+/* The route is outside the reading column, including on a narrow phone. */
+body#top main { position: relative }
+.story-rail { position: absolute; z-index: 2; pointer-events: none; contain: layout style }
+.story-rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.story-rail path { fill: none; stroke: #a366424a; stroke-width: 1 }
+.story-rail circle { fill: #5f4334; stroke: #c0835359; stroke-width: 1 }
+.story-rail i { position: absolute; top: 0; left: 0; width: 0; height: 0 }
+.story-rail i::before, .story-rail i::after { content: ""; position: absolute; pointer-events: none }
+.story-rail i::before { width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #ffe1a9; box-shadow: 0 0 5px 1px #ffab72,0 0 12px 3px #ff894c52 }
+.story-rail i::after { width: 1px; height: 38px; left: -.5px; bottom: 0; background: linear-gradient(0deg,#e9975f8f,transparent); }
+.story-active .project-panel { isolation: isolate }
+.story-active .project-panel::after, .story-active .about-portrait::after, .story-active .cap-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 1px 0 0 #e7a57688,inset 0 0 26px #ff874b0c;
+  opacity: var(--story-light,0);
+}
+.story-active .project-visual .art-surface {
+  scale: calc(1.028 - .028 * var(--story-light,0));
+  transform-origin: center;
+}
+.story-active .about-portrait figure img { scale: calc(1.025 - .025 * var(--story-light,0)) }
+.story-active .about-portrait figure { overflow: hidden }
+.story-active .tools-header::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #ffb47d; box-shadow: 0 0 10px #ffa57580;
+  opacity: var(--story-light,0);
+}
+.story-active .contact-copy .section-label { color: #ffbf90 }
+@media (max-width:720px) {
+  .story-rail i::before { width: 4px; height: 4px; margin: -2px; box-shadow: 0 0 6px #ff9a58 }
+  .story-rail i::after { height: 19px }
+  .story-active .project-visual .art-surface { scale: calc(1.014 - .014 * var(--story-light,0)) }
+  @keyframes copper-sway { from { rotate: -.65deg; scale: 1 } to { rotate: 1deg; scale: 1.014 } }
+}
+@media print { .story-rail, .ring-canvas { display: none !important } .horizon { visibility: visible !important } }
+.story-orbit {
+  --orbit-size: 15px;
+  display: block;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  margin: calc(-.5 * var(--orbit-size));
+  transform-style: preserve-3d;
+}
+.story-orbit::before, .story-orbit::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid #ffb878; box-shadow: inset 0 1px 1px #ffe3b45c;
+  transform: rotateX(58deg) rotateZ(26deg);
+}
+.story-orbit::after { border-color: #ed8b4e; transform: rotateY(58deg) rotateZ(-20deg) }
+.story-active .project-visual, .story-active .about-portrait figure, .story-active .cap-art {
+  --travel: 7px;
+  --bank: 2.5deg;
+  transform: perspective(850px) translateY(calc(var(--story-arc,0) * var(--travel))) rotateX(calc(var(--story-arc,0) * var(--bank)));
+}
+@media (max-width:720px) {
+  .story-orbit { --orbit-size: 9px }
+  .story-active .project-visual, .story-active .about-portrait figure, .story-active .cap-art { --travel: 3.5px; --bank: 1.25deg }
+}
