@@ -1,0 +1,147 @@
+/* The route occupies the bottom padding of the contact panels. */
+:is(.contact-shell, .case-footer-intro)[data-scene] {
+  --signal-time: 1.3s;
+  --signal-height: clamp(24px, 2.4vw, 34px);
+  --contact-rise: 18px;
+}
+
+:is(.contact-shell, .case-footer-intro)[data-scene]::before {
+  content: none;
+}
+
+:is(.contact-shell, .case-footer-intro)[data-scene]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 80% at 75% 120%, #ef80303a, transparent 86%);
+}
+
+.contact-signal {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  inset: auto 0 0;
+  height: var(--signal-height);
+}
+
+.contact-signal svg, .signal-carrier {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-signal path {
+  fill: none;
+  stroke: #ffab677a;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.signal-carrier {
+  transform: translate(75%, 42%);
+}
+
+.signal-carrier i, .signal-terminal {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+}
+
+.signal-carrier i {
+  background: #ffeacb;
+  box-shadow: 0 0 5px 1px #ffaf75, 0 0 12px 3px #ff80294d;
+}
+
+.signal-terminal {
+  top: 42%;
+  left: 75%;
+  background: #ffc488;
+  box-shadow: 0 0 0 3px #ffb26b21, 0 0 12px 4px #ffa05445;
+}
+
+@media (max-width: 760px) {
+  :is(.contact-shell, .case-footer-intro)[data-scene] {
+    --signal-height: 18px;
+    --signal-time: 1s;
+    --contact-rise: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .contact-signal[data-state="waiting"],
+  html[data-motion="on"] :is(.contact-shell, .case-footer-intro):has(> .contact-signal[data-state="waiting"])::after {
+    opacity: 0;
+  }
+
+  html[data-motion="on"] .contact-signal[data-state="playing"] {
+    animation: contact-route-in .6s ease-out both;
+  }
+
+  html[data-motion="on"] .contact-signal[data-state="playing"] .signal-carrier {
+    animation: contact-travel var(--signal-time) linear .08s backwards;
+  }
+
+  html[data-motion="on"] .contact-signal[data-state="playing"] .signal-terminal {
+    animation: contact-beacon .6s ease-out calc(var(--signal-time) + .05s) backwards;
+  }
+
+  html[data-motion="on"] :is(.contact-shell, .case-footer-intro):has(> .contact-signal[data-state="playing"])::after {
+    animation: contact-route-in .9s ease-out .45s backwards;
+  }
+
+  html[data-motion="on"] :is(.contact-shell, .case-footer-intro)[data-state="waiting"]:not(:focus-within) > :not(.contact-signal) {
+    opacity: 0;
+    transform: translateY(var(--contact-rise));
+  }
+
+  html[data-motion="on"] [data-state="playing"] > :is(.contact-copy, .case-footer-title),
+  html[data-motion="on"] .contact-shell[data-state="playing"] > form,
+  html[data-motion="on"] .case-footer-intro[data-state="playing"] > div:not(.contact-signal) {
+    animation: contact-copy-in .84s cubic-bezier(.22,.76,.22,1) backwards;
+  }
+
+  html[data-motion="on"] .contact-shell[data-state="playing"] > form,
+  html[data-motion="on"] .case-footer-intro[data-state="playing"] > div:not(.contact-signal) {
+    animation-delay: .16s;
+  }
+
+  html[data-motion="on"] :is(.contact-shell, .case-footer-intro):focus-within > :is(.contact-copy, form, .case-footer-title, div:not(.contact-signal)) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@keyframes contact-route-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes contact-travel {
+  0%   { transform: translate(-3%, 100%); }
+  10%  { transform: translate(5.15%, 85.9%); }
+  20%  { transform: translate(13.64%, 55.9%); }
+  32%  { transform: translate(23.31%, 28.7%); }
+  44%  { transform: translate(35%, 23%); }
+  56%  { transform: translate(46.51%, 40.3%); }
+  68%  { transform: translate(56.05%, 59.5%); }
+  82%  { transform: translate(65.07%, 65.2%); }
+  100% { transform: translate(75%, 42%); }
+}
+
+@keyframes contact-beacon {
+  from { opacity: 0; transform: scale(.6); }
+  45% { opacity: 1; transform: scale(1.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes contact-copy-in {
+  from { opacity: 0; transform: translateY(var(--contact-rise)); }
+  to { opacity: 1; transform: none; }
+}

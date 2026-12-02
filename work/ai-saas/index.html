@@ -10,6 +10,8 @@
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/portfolio.css">
   <link rel="stylesheet" href="/cases.css">
+  <link rel="stylesheet" href="/art-motion.css">
+  <link rel="stylesheet" href="/contact-motion.css">
   <script src="/portfolio.js" defer></script>
 </head>
 <body class="case-page">
@@ -26,7 +28,7 @@
   </header>
   <main id="main">
     <div class="wrap">
-      <header class="case-intro" data-enter>
+      <header class="case-intro" data-scene="copy">
         <p class="case-path"><a href="/#work">Selected work</a><span aria-hidden="true">/</span>Product discovery</p>
         <div class="case-intro-grid">
           <h1 class="case-title">AI SaaS Product</h1>
@@ -34,24 +36,24 @@
         </div>
       </header>
 
-      <div class="case-stage" data-enter>
-        <figure class="case-art">
-          <img src="/assets/cover-ai.svg" width="840" height="490" alt="Copper signal paths meet at a central processor before branching into separate outputs." fetchpriority="high">
+      <div class="case-stage" data-scene="project">
+        <figure class="case-art" data-piece>
+          <span class="art-surface"><img src="/assets/cover-ai.svg" width="840" height="490" alt="Copper signal paths meet at a central processor before branching into separate outputs." fetchpriority="high"></span>
           <figcaption>Concept illustration of the workflow being explored.</figcaption>
         </figure>
-        <dl class="case-facts">
+        <dl class="case-facts" data-piece>
           <div><dt>My role</dt><dd>Product strategy</dd></div>
           <div><dt>Stage</dt><dd>Discovery</dd></div>
           <div><dt>Focus</dt><dd>Workflow design</dd></div>
         </dl>
       </div>
-      <div class="case-story" data-enter>
+      <div class="case-story">
         <div class="case-copy">
-          <section>
+          <section data-scene="copy">
             <h2>The brief</h2>
             <p>AI can introduce an extra step just as easily as it can save one. The question behind this initiative is where AI assistance could make an existing workflow easier for the person doing the work.</p>
           </section>
-          <section>
+          <section data-scene="copy">
             <h2>My contribution</h2>
             <p>My work here is product exploration. I’m considering which parts of a workflow could benefit from assistance and how that assistance could fit into the interface.</p>
           </section>
@@ -61,11 +63,18 @@
   </main>
   <footer class="case-footer">
     <div class="wrap">
-      <div class="case-footer-intro" data-enter>
+      <div class="case-footer-intro" data-scene="contact">
         <h2 class="case-footer-title">Exploring an AI product?</h2>
         <div>
           <p>Tell me about the workflow people use today and the part you think could work better.</p>
           <a class="case-cta" href="https://t.me/mssProjectManager">Message me on Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-signal" data-scene="signal" aria-hidden="true">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+            <path d="M-30 100 C80 100 177 8 350 23 S605 99 750 42"/>
+          </svg>
+          <span class="signal-carrier"><i></i></span>
+          <span class="signal-terminal"></span>
         </div>
       </div>
       <a class="case-next" href="/work/idrock/">

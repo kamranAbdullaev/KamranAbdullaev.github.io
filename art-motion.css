@@ -1,0 +1,99 @@
+/* In the standalone SVGs the artwork is always composed in its final position. */
+.kinetic-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 840 / 490;
+}
+.kinetic-art .art-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  --art-time: 850ms;
+  --art-delay: 0ms;
+  --art-opacity: 1;
+}
+.kinetic-art .art-ticket-back {
+  --art-start: translate(-38px, 32px) rotate(-6deg);
+  --art-opacity: .55;
+}
+.kinetic-art .art-ticket-front {
+  --art-start: translate(23px, 35px) rotate(5deg);
+  --art-delay: 85ms;
+  --art-time: 900ms;
+}
+.kinetic-art .art-hauler {
+  --art-start: translate(-55px, 4px);
+  --art-time: 1080ms;
+}
+.kinetic-art .art-road {
+  --art-start: translate(45px, -4px);
+  --art-time: 900ms;
+}
+.kinetic-art .art-headlamp {
+  --art-start: scale(.65);
+  --art-opacity: 0;
+  --art-delay: 320ms;
+  --art-time: 570ms;
+}
+.kinetic-art .art-route-window {
+  --art-start: scaleX(.01);
+  --art-time: 1010ms;
+  --art-delay: 30ms;
+  transform-origin: right center;
+  --art-ease: cubic-bezier(.36,.09,.24,1);
+}
+.kinetic-art .art-map-pin {
+  --art-start: scale(.8);
+  --art-opacity: .55;
+  --art-delay: 190ms;
+  --art-time: 620ms;
+}
+.kinetic-art .art-wire-upper {
+  --art-start: translateY(-22px) skewY(2deg);
+  --art-opacity: .48;
+  --art-time: 840ms;
+}
+.kinetic-art .art-wire-middle {
+  --art-start: scaleY(.76);
+  --art-opacity: .52;
+  --art-delay: 55ms;
+}
+.kinetic-art .art-wire-lower {
+  --art-start: translateY(22px) skewY(-2deg);
+  --art-opacity: .48;
+  --art-delay: 95ms;
+}
+.kinetic-art .art-processor {
+  --art-start: translateY(8px) scale(.91);
+  --art-delay: 100ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] [data-scene][data-state="waiting"]:not(:focus-within) .kinetic-art .art-layer {
+    transform: var(--art-start);
+    opacity: var(--art-opacity);
+  }
+  html[data-motion="on"] [data-scene][data-state="playing"]:not(:focus-within) .kinetic-art .art-layer {
+    animation: artwork-settle var(--art-time) var(--art-ease, cubic-bezier(.16,.78,.24,1)) var(--art-delay) backwards;
+  }
+  html[data-motion="on"] [data-scene][data-state="playing"]:not(:focus-within) .kinetic-art .art-route-echo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: route-arrival 340ms ease-out 840ms backwards;
+  }
+  html[data-motion="on"] [data-scene][data-state="playing"]:not(:focus-within) .kinetic-art .art-chip-flare {
+    animation: chip-received 650ms ease-in-out 300ms backwards;
+  }
+  @keyframes artwork-settle {
+    from { transform: var(--art-start); opacity: var(--art-opacity); }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes route-arrival {
+    from { transform: scale(.72); opacity: 0; }
+    28% { opacity: .72; }
+    to { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes chip-received {
+    from, to { opacity: 0; }
+    40% { opacity: .52; }
+  }
+}

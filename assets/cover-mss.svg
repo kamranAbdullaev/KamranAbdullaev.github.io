@@ -1,76 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="title">
-  <title id="title">Copper freight tractor and trailer</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="cover-mss-title">
+  <title id="cover-mss-title">Copper freight tractor and trailer</title>
   <defs>
-    <radialGradient id="back" cx=".55" cy=".47" r=".8">
+    <radialGradient id="cover-mss-back" cx=".55" cy=".47" r=".8">
       <stop stop-color="#282831"/><stop offset=".57" stop-color="#161820"/><stop offset="1" stop-color="#0c0e15"/>
     </radialGradient>
-    <radialGradient id="light"><stop stop-color="#ffac65" stop-opacity=".68"/><stop offset=".25" stop-color="#fd7425" stop-opacity=".27"/><stop offset="1" stop-color="#ee681c" stop-opacity="0"/></radialGradient>
-    <linearGradient id="foil" x2=".8" y2="1"><stop stop-color="#555760"/><stop offset=".15" stop-color="#2d3039"/><stop offset=".65" stop-color="#1b1d26"/><stop offset="1" stop-color="#17151a"/></linearGradient>
-    <linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#694c40"/><stop offset=".12" stop-color="#c38c69"/><stop offset=".27" stop-color="#513729"/><stop offset=".6" stop-color="#241c1f"/><stop offset="1" stop-color="#775444"/></linearGradient>
-    <linearGradient id="copper" x1="0" y1="1" x2=".65" y2="0"><stop stop-color="#5c281e"/><stop offset=".42" stop-color="#b34a20"/><stop offset=".83" stop-color="#ff9b4a"/><stop offset="1" stop-color="#ffd4a8"/></linearGradient>
-    <linearGradient id="edge" x2=".76" y2="1"><stop stop-color="#6d7181"/><stop offset=".34" stop-color="#b5a49a"/><stop offset=".54" stop-color="#664a3c"/><stop offset="1" stop-color="#39343a"/></linearGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0h36" fill="none" stroke="#bfc5d0" opacity=".08"/></pattern>
-    <filter id="halo" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="shadow" x="-.3" y="-.3" width="1.7" height="1.8" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#05060b" flood-opacity=".8"/></filter>
-    <g id="wheel"><ellipse rx="23" ry="28" fill="#101119" stroke="#5c5556" stroke-width="2.5"/><ellipse rx="13.5" ry="17" fill="url(#foil)" stroke="#9a7763"/><ellipse rx="6" ry="8" fill="#39353a" stroke="#7c706d"/></g>
-    <linearGradient id="truckbody" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#ef9c5f"/><stop offset=".15" stop-color="#a5542c"/><stop offset=".63" stop-color="#633321"/><stop offset="1" stop-color="#312023"/></linearGradient>
-    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#a7a2a1"/><stop offset=".31" stop-color="#5d626d"/><stop offset=".66" stop-color="#2b3340"/><stop offset="1" stop-color="#131823"/></linearGradient>
+    <radialGradient id="cover-mss-light"><stop stop-color="#ffac65" stop-opacity=".68"/><stop offset=".25" stop-color="#fd7425" stop-opacity=".27"/><stop offset="1" stop-color="#ee681c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cover-mss-foil" x2=".8" y2="1"><stop stop-color="#555760"/><stop offset=".15" stop-color="#2d3039"/><stop offset=".65" stop-color="#1b1d26"/><stop offset="1" stop-color="#17151a"/></linearGradient>
+    <linearGradient id="cover-mss-metal" x2=".35" y2="1"><stop stop-color="#694c40"/><stop offset=".12" stop-color="#c38c69"/><stop offset=".27" stop-color="#513729"/><stop offset=".6" stop-color="#241c1f"/><stop offset="1" stop-color="#775444"/></linearGradient>
+    <linearGradient id="cover-mss-copper" x1="0" y1="1" x2=".65" y2="0"><stop stop-color="#5c281e"/><stop offset=".42" stop-color="#b34a20"/><stop offset=".83" stop-color="#ff9b4a"/><stop offset="1" stop-color="#ffd4a8"/></linearGradient>
+    <linearGradient id="cover-mss-edge" x2=".76" y2="1"><stop stop-color="#6d7181"/><stop offset=".34" stop-color="#b5a49a"/><stop offset=".54" stop-color="#664a3c"/><stop offset="1" stop-color="#39343a"/></linearGradient>
+    <pattern id="cover-mss-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0h36" fill="none" stroke="#bfc5d0" opacity=".08"/></pattern>
+    <filter id="cover-mss-halo" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="cover-mss-shadow" x="-.3" y="-.3" width="1.7" height="1.8" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#05060b" flood-opacity=".8"/></filter>
+    <g id="cover-mss-wheel"><ellipse rx="23" ry="28" fill="#101119" stroke="#5c5556" stroke-width="2.5"/><ellipse rx="13.5" ry="17" fill="url(#cover-mss-foil)" stroke="#9a7763"/><ellipse rx="6" ry="8" fill="#39353a" stroke="#7c706d"/></g>
+    <linearGradient id="cover-mss-truckbody" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#ef9c5f"/><stop offset=".15" stop-color="#a5542c"/><stop offset=".63" stop-color="#633321"/><stop offset="1" stop-color="#312023"/></linearGradient>
+    <linearGradient id="cover-mss-glass" x2="1" y2="1"><stop stop-color="#a7a2a1"/><stop offset=".31" stop-color="#5d626d"/><stop offset=".66" stop-color="#2b3340"/><stop offset="1" stop-color="#131823"/></linearGradient>
   </defs>
-  <rect width="840" height="490" fill="url(#back)"/>
+  <rect width="840" height="490" fill="url(#cover-mss-back)"/>
 
-  <ellipse cx="475" cy="247" rx="443" ry="224" fill="url(#light)" opacity=".49"/>
-  <g stroke="#787077" fill="none" opacity=".21"><path d="M-10 360 850 291M-10 384 850 302M-10 427 850 340"/></g>
-  <path d="m-40 419 900-82" stroke="#fd9a4c" opacity=".2" stroke-width="4"/>
-  <g transform="translate(6 17)">
-    <ellipse cx="420" cy="319" rx="319" ry="27" fill="#080910" opacity=".85" filter="url(#halo)"/>
-    <path d="m104 289 427-31 70 9-2 20-497 38z" fill="#12141b" stroke="#514445"/>
-    <path d="m110 141 403-26v142l-403 36z" fill="url(#truckbody)" stroke="#ce8b60" stroke-width="1.8"/>
-    <path d="m110 141 37-17 399-24-33 15z" fill="#b08a76" stroke="#d1a382"/>
-    <path d="m513 115 33-15v143l-33 14z" fill="#593e38" stroke="#996d54"/>
-    <path d="M123 140.00v116" stroke="#efaa70" opacity=".37"/><path d="M125 141.00v116" stroke="#291b1c" opacity=".55"/>
-<path d="M136 139.18v116" stroke="#efaa70" opacity=".37"/><path d="M138 140.18v116" stroke="#291b1c" opacity=".55"/>
-<path d="M149 138.36v116" stroke="#efaa70" opacity=".37"/><path d="M151 139.36v116" stroke="#291b1c" opacity=".55"/>
-<path d="M162 137.54v116" stroke="#efaa70" opacity=".37"/><path d="M164 138.54v116" stroke="#291b1c" opacity=".55"/>
-<path d="M175 136.72v116" stroke="#efaa70" opacity=".37"/><path d="M177 137.72v116" stroke="#291b1c" opacity=".55"/>
-<path d="M188 135.91v116" stroke="#efaa70" opacity=".37"/><path d="M190 136.91v116" stroke="#291b1c" opacity=".55"/>
-<path d="M201 135.09v116" stroke="#efaa70" opacity=".37"/><path d="M203 136.09v116" stroke="#291b1c" opacity=".55"/>
-<path d="M214 134.27v116" stroke="#efaa70" opacity=".37"/><path d="M216 135.27v116" stroke="#291b1c" opacity=".55"/>
-<path d="M227 133.45v116" stroke="#efaa70" opacity=".37"/><path d="M229 134.45v116" stroke="#291b1c" opacity=".55"/>
-<path d="M240 132.63v116" stroke="#efaa70" opacity=".37"/><path d="M242 133.63v116" stroke="#291b1c" opacity=".55"/>
-<path d="M253 131.81v116" stroke="#efaa70" opacity=".37"/><path d="M255 132.81v116" stroke="#291b1c" opacity=".55"/>
-<path d="M266 130.99v116" stroke="#efaa70" opacity=".37"/><path d="M268 131.99v116" stroke="#291b1c" opacity=".55"/>
-<path d="M279 130.17v116" stroke="#efaa70" opacity=".37"/><path d="M281 131.17v116" stroke="#291b1c" opacity=".55"/>
-<path d="M292 129.35v116" stroke="#efaa70" opacity=".37"/><path d="M294 130.35v116" stroke="#291b1c" opacity=".55"/>
-<path d="M305 128.53v116" stroke="#efaa70" opacity=".37"/><path d="M307 129.53v116" stroke="#291b1c" opacity=".55"/>
-<path d="M318 127.72v116" stroke="#efaa70" opacity=".37"/><path d="M320 128.72v116" stroke="#291b1c" opacity=".55"/>
-<path d="M331 126.90v116" stroke="#efaa70" opacity=".37"/><path d="M333 127.90v116" stroke="#291b1c" opacity=".55"/>
-<path d="M344 126.08v116" stroke="#efaa70" opacity=".37"/><path d="M346 127.08v116" stroke="#291b1c" opacity=".55"/>
-<path d="M357 125.26v116" stroke="#efaa70" opacity=".37"/><path d="M359 126.26v116" stroke="#291b1c" opacity=".55"/>
-<path d="M370 124.44v116" stroke="#efaa70" opacity=".37"/><path d="M372 125.44v116" stroke="#291b1c" opacity=".55"/>
-<path d="M383 123.62v116" stroke="#efaa70" opacity=".37"/><path d="M385 124.62v116" stroke="#291b1c" opacity=".55"/>
-<path d="M396 122.80v116" stroke="#efaa70" opacity=".37"/><path d="M398 123.80v116" stroke="#291b1c" opacity=".55"/>
-<path d="M409 121.98v116" stroke="#efaa70" opacity=".37"/><path d="M411 122.98v116" stroke="#291b1c" opacity=".55"/>
-<path d="M422 121.16v116" stroke="#efaa70" opacity=".37"/><path d="M424 122.16v116" stroke="#291b1c" opacity=".55"/>
-<path d="M435 120.34v116" stroke="#efaa70" opacity=".37"/><path d="M437 121.34v116" stroke="#291b1c" opacity=".55"/>
-<path d="M448 119.53v116" stroke="#efaa70" opacity=".37"/><path d="M450 120.53v116" stroke="#291b1c" opacity=".55"/>
-<path d="M461 118.71v116" stroke="#efaa70" opacity=".37"/><path d="M463 119.71v116" stroke="#291b1c" opacity=".55"/>
-<path d="M474 117.89v116" stroke="#efaa70" opacity=".37"/><path d="M476 118.89v116" stroke="#291b1c" opacity=".55"/>
-<path d="M487 117.07v116" stroke="#efaa70" opacity=".37"/><path d="M489 118.07v116" stroke="#291b1c" opacity=".55"/>
-    <path d="m112 281 399-34v10l-399 36z" fill="#ce8051"/>
-    <g transform="matrix(1,-.068,0,1,0,0)" font-family="Arial,sans-serif"><text x="189" y="235" fill="#ffdfbe" font-weight="700" font-style="italic" font-size="72" letter-spacing="-6">MSS</text><path d="m357 189-14 45m26-45-14 45" stroke="#ffe0c1" stroke-width="5"/></g>
-    <path d="m104 293 400-34 7 8-403 36z" fill="#28262a" stroke="#827368"/>
-    <path d="m508 274 8-91 22-32 57-4 26 60 46 9 30 41 1 24-184 16z" fill="url(#truckbody)" stroke="#d99465" stroke-width="2"/>
-    <path d="m516 183 22-32 59-4 25 60-24 6-22-43-49 5z" fill="#b98065"/>
-    <path d="m550 177 28-3 15 33-43 2z" fill="url(#glass)" stroke="#f3bd8e"/>
-    <path d="m582 173 19-8 21 40-23 7z" fill="url(#glass)" stroke="#bb9882"/>
-    <path d="m598 214 24-9 44 11-22 10z" fill="#e7a46d"/>
-    <path d="m643 226 24-10 30 41-38 8z" fill="#805644" stroke="#b77f5d"/>
-    <path d="m656 246 31-7m-27 12 30-7m-26 11 29-6" stroke="#d0b5a3" stroke-width="2"/>
-    <path d="m547 216 44-4 10 48-54 5z" fill="none" stroke="#ad7358"/><path d="m553 226 12-1" stroke="#ead1bd" stroke-width="2"/>
-    <path d="m516 273 32-3 4 9-36 4zm70-4 37-3 1 8-35 4z" fill="#b2927a"/>
-    <path d="m662 268 27-6 6 4-31 6z" fill="#ffe6b4"/>
-    <path d="m665 269 32-6" stroke="#ffa751" stroke-width="7" filter="url(#halo)"/>
-    <path d="m651 282 50-9v10l-50 10z" fill="#a3a0a0" stroke="#5e5554"/>
-    <use href="#wheel" x="170" y="319"/><use href="#wheel" x="213" y="316"/><use href="#wheel" x="497" y="297"/><use href="#wheel" x="535" y="294"/><use href="#wheel" x="664" y="294"/>
+  <ellipse cx="475" cy="247" rx="443" ry="224" fill="url(#cover-mss-light)" opacity=".49"/>
+  <g class="art-layer art-road">
+    <g stroke="#787077" fill="none" opacity=".21"><path d="M-10 360 850 291M-10 384 850 302M-10 427 850 340"/></g>
+    <path d="m-40 419 900-82" stroke="#fd9a4c" opacity=".2" stroke-width="4"/>
+  </g>
+  <g class="art-layer art-hauler">
+    <g transform="translate(6 17)">
+      <ellipse cx="420" cy="319" rx="319" ry="27" fill="#080910" opacity=".85" filter="url(#cover-mss-halo)"/>
+      <path d="m104 289 427-31 70 9-2 20-497 38z" fill="#12141b" stroke="#514445"/>
+      <path d="m110 141 403-26v142l-403 36z" fill="url(#cover-mss-truckbody)" stroke="#ce8b60" stroke-width="1.8"/>
+      <path d="m110 141 37-17 399-24-33 15z" fill="#b08a76" stroke="#d1a382"/>
+      <path d="m513 115 33-15v143l-33 14z" fill="#593e38" stroke="#996d54"/>
+      <path d="M123 140.00v116" stroke="#efaa70" opacity=".37"/><path d="M125 141.00v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M136 139.18v116" stroke="#efaa70" opacity=".37"/><path d="M138 140.18v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M149 138.36v116" stroke="#efaa70" opacity=".37"/><path d="M151 139.36v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M162 137.54v116" stroke="#efaa70" opacity=".37"/><path d="M164 138.54v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M175 136.72v116" stroke="#efaa70" opacity=".37"/><path d="M177 137.72v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M188 135.91v116" stroke="#efaa70" opacity=".37"/><path d="M190 136.91v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M201 135.09v116" stroke="#efaa70" opacity=".37"/><path d="M203 136.09v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M214 134.27v116" stroke="#efaa70" opacity=".37"/><path d="M216 135.27v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M227 133.45v116" stroke="#efaa70" opacity=".37"/><path d="M229 134.45v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M240 132.63v116" stroke="#efaa70" opacity=".37"/><path d="M242 133.63v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M253 131.81v116" stroke="#efaa70" opacity=".37"/><path d="M255 132.81v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M266 130.99v116" stroke="#efaa70" opacity=".37"/><path d="M268 131.99v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M279 130.17v116" stroke="#efaa70" opacity=".37"/><path d="M281 131.17v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M292 129.35v116" stroke="#efaa70" opacity=".37"/><path d="M294 130.35v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M305 128.53v116" stroke="#efaa70" opacity=".37"/><path d="M307 129.53v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M318 127.72v116" stroke="#efaa70" opacity=".37"/><path d="M320 128.72v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M331 126.90v116" stroke="#efaa70" opacity=".37"/><path d="M333 127.90v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M344 126.08v116" stroke="#efaa70" opacity=".37"/><path d="M346 127.08v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M357 125.26v116" stroke="#efaa70" opacity=".37"/><path d="M359 126.26v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M370 124.44v116" stroke="#efaa70" opacity=".37"/><path d="M372 125.44v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M383 123.62v116" stroke="#efaa70" opacity=".37"/><path d="M385 124.62v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M396 122.80v116" stroke="#efaa70" opacity=".37"/><path d="M398 123.80v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M409 121.98v116" stroke="#efaa70" opacity=".37"/><path d="M411 122.98v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M422 121.16v116" stroke="#efaa70" opacity=".37"/><path d="M424 122.16v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M435 120.34v116" stroke="#efaa70" opacity=".37"/><path d="M437 121.34v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M448 119.53v116" stroke="#efaa70" opacity=".37"/><path d="M450 120.53v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M461 118.71v116" stroke="#efaa70" opacity=".37"/><path d="M463 119.71v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M474 117.89v116" stroke="#efaa70" opacity=".37"/><path d="M476 118.89v116" stroke="#291b1c" opacity=".55"/>
+  <path d="M487 117.07v116" stroke="#efaa70" opacity=".37"/><path d="M489 118.07v116" stroke="#291b1c" opacity=".55"/>
+      <path d="m112 281 399-34v10l-399 36z" fill="#ce8051"/>
+      <g transform="matrix(1,-.068,0,1,0,0)" font-family="Arial,sans-serif"><text x="189" y="235" fill="#ffdfbe" font-weight="700" font-style="italic" font-size="72" letter-spacing="-6">MSS</text><path d="m357 189-14 45m26-45-14 45" stroke="#ffe0c1" stroke-width="5"/></g>
+      <path d="m104 293 400-34 7 8-403 36z" fill="#28262a" stroke="#827368"/>
+      <path d="m508 274 8-91 22-32 57-4 26 60 46 9 30 41 1 24-184 16z" fill="url(#cover-mss-truckbody)" stroke="#d99465" stroke-width="2"/>
+      <path d="m516 183 22-32 59-4 25 60-24 6-22-43-49 5z" fill="#b98065"/>
+      <path d="m550 177 28-3 15 33-43 2z" fill="url(#cover-mss-glass)" stroke="#f3bd8e"/>
+      <path d="m582 173 19-8 21 40-23 7z" fill="url(#cover-mss-glass)" stroke="#bb9882"/>
+      <path d="m598 214 24-9 44 11-22 10z" fill="#e7a46d"/>
+      <path d="m643 226 24-10 30 41-38 8z" fill="#805644" stroke="#b77f5d"/>
+      <path d="m656 246 31-7m-27 12 30-7m-26 11 29-6" stroke="#d0b5a3" stroke-width="2"/>
+      <path d="m547 216 44-4 10 48-54 5z" fill="none" stroke="#ad7358"/><path d="m553 226 12-1" stroke="#ead1bd" stroke-width="2"/>
+      <path d="m516 273 32-3 4 9-36 4zm70-4 37-3 1 8-35 4z" fill="#b2927a"/>
+      <path d="m662 268 27-6 6 4-31 6z" fill="#ffe6b4"/>
+      <path class="art-layer art-headlamp" d="m665 269 32-6" stroke="#ffa751" stroke-width="7" filter="url(#cover-mss-halo)"/>
+      <path d="m651 282 50-9v10l-50 10z" fill="#a3a0a0" stroke="#5e5554"/>
+      <use href="#cover-mss-wheel" x="170" y="319"/><use href="#cover-mss-wheel" x="213" y="316"/><use href="#cover-mss-wheel" x="497" y="297"/><use href="#cover-mss-wheel" x="535" y="294"/><use href="#cover-mss-wheel" x="664" y="294"/>
+    </g>
   </g>
 </svg>

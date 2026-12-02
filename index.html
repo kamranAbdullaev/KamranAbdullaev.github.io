@@ -14,6 +14,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="/art-motion.css">
+  <link rel="stylesheet" href="/contact-motion.css">
   <script src="portfolio.js" defer></script>
   <title>Kamran Abdullaev — Front-end developer &amp; product lead</title>
 </head>
@@ -37,63 +39,63 @@
         <div class="horizon-stage" aria-hidden="true"><img class="horizon" src="assets/horizon.webp" width="1600" height="628" fetchpriority="high" alt=""></div>
       </section>
       <section class="wrap work-section" id="work" aria-labelledby="work-heading">
-        <div class="work-frame">
+        <div class="project-gallery">
           <div class="project-bar">
             <h2 id="work-heading"><span class="index-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Selected projects</h2>
-            <div class="project-tabs" aria-label="Choose a project" hidden>
-                <button type="button" data-project="idrock" id="tab-idrock">IDROCK</button>
-                <button type="button" data-project="mss-hauling" id="tab-mss-hauling">MSS Hauling</button>
-                <button type="button" data-project="veymile" id="tab-veymile">Veymile</button>
-                <button type="button" data-project="ai-saas" id="tab-ai-saas">AI SaaS</button>
-            </div>
+            <nav class="project-tabs" aria-label="Jump to a project">
+                <a href="#panel-idrock">IDROCK</a>
+                <a href="#panel-mss-hauling">MSS Hauling</a>
+                <a href="#panel-veymile">Veymile</a>
+                <a href="#panel-ai-saas">AI SaaS</a>
+            </nav>
           </div>
           <div class="project-panels">
-            <article class="project-panel" id="panel-idrock" data-panel="idrock">
-              <div class="project-info">
+            <article class="project-panel work-frame" id="panel-idrock" tabindex="-1" data-scene="project" data-panel="idrock">
+              <div class="project-info" data-piece>
                 <p class="project-kind"><span class="pin" aria-hidden="true"></span>Logistics platform</p>
                 <h3>IDROCK</h3><p class="project-statement">A closer look at load search.</p>
                 <p class="project-description">I lead delivery at IDROCK and built AutoBook’s search animation. Explore the interaction a dispatcher sees while the system looks for a load.</p>
                 <p class="credit"><span>My role</span> Product delivery</p>
                 <div class="project-actions"><a class="button button-secondary" href="work/idrock/">Read case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://idrock-auto-book-search-animation.vercel.app/">Try prototype <span aria-hidden="true">↗</span></a></div>
               </div>
-              <a href="work/idrock/" class="project-visual" aria-label="Explore the IDROCK case study">
-                <img src="assets/cover-idrock.svg" width="840" height="490" alt="" decoding="async">
+              <a href="work/idrock/" class="project-visual" data-piece aria-label="Explore the IDROCK case study">
+                <span class="art-surface"><img src="assets/cover-idrock.svg" width="840" height="490" alt="" decoding="async"></span>
               </a>
             </article>
-            <article class="project-panel" id="panel-mss-hauling" data-panel="mss-hauling">
-              <div class="project-info">
+            <article class="project-panel" id="panel-mss-hauling" tabindex="-1" data-scene="project" data-panel="mss-hauling">
+              <div class="project-info" data-piece>
                 <p class="project-kind"><span class="pin" aria-hidden="true"></span>Corporate website</p>
                 <h3>MSS Hauling</h3><p class="project-statement">A front door for a freight business.</p>
                 <p class="project-description">I built a responsive site that helps customers understand what MSS Hauling transports and find the right service.</p>
                 <p class="credit"><span>My role</span> Web engineering</p>
                 <div class="project-actions"><a class="button button-secondary" href="work/mss-hauling/">Read case study <span aria-hidden="true">→</span></a></div>
               </div>
-              <a href="work/mss-hauling/" class="project-visual" aria-label="Explore the MSS Hauling case study">
-                <img src="assets/cover-mss.svg" width="840" height="490" alt="" decoding="async">
+              <a href="work/mss-hauling/" class="project-visual" data-piece aria-label="Explore the MSS Hauling case study">
+                <span class="art-surface"><img src="assets/cover-mss.svg" width="840" height="490" alt="" decoding="async"></span>
               </a>
             </article>
-            <article class="project-panel" id="panel-veymile" data-panel="veymile">
-              <div class="project-info">
+            <article class="project-panel" id="panel-veymile" tabindex="-1" data-scene="project" data-panel="veymile">
+              <div class="project-info" data-piece>
                 <p class="project-kind"><span class="pin" aria-hidden="true"></span>Fleet technology</p>
                 <h3>Veymile</h3><p class="project-statement">One fleet, two points of view.</p>
                 <p class="project-description">I own the direction of a fleet-tracking MVP that connects a driver’s phone with a dispatcher’s view on the web.</p>
                 <p class="credit"><span>My role</span> Product ownership</p>
                 <div class="project-actions"><a class="button button-secondary" href="work/veymile/">Read case study <span aria-hidden="true">→</span></a></div>
               </div>
-              <a href="work/veymile/" class="project-visual" aria-label="Explore the Veymile case study">
-                <img src="assets/cover-vey.svg" width="840" height="490" alt="" decoding="async">
+              <a href="work/veymile/" class="project-visual" data-piece aria-label="Explore the Veymile case study">
+                <span class="art-surface"><img src="assets/cover-vey.svg" width="840" height="490" alt="" decoding="async"></span>
               </a>
             </article>
-            <article class="project-panel" id="panel-ai-saas" data-panel="ai-saas">
-              <div class="project-info">
+            <article class="project-panel" id="panel-ai-saas" tabindex="-1" data-scene="project" data-panel="ai-saas">
+              <div class="project-info" data-piece>
                 <p class="project-kind"><span class="pin" aria-hidden="true"></span>AI workflow study</p>
                 <h3>AI SaaS</h3><p class="project-statement">Finding a job for an AI assistant.</p>
                 <p class="project-description">An early product study exploring which steps in a workflow could benefit from AI and where a person should stay in control.</p>
                 <p class="credit"><span>My role</span> Product discovery</p>
                 <div class="project-actions"><a class="button button-secondary" href="work/ai-saas/">Read case study <span aria-hidden="true">→</span></a></div>
               </div>
-              <a href="work/ai-saas/" class="project-visual" aria-label="Explore the AI SaaS case study">
-                <img src="assets/cover-ai.svg" width="840" height="490" alt="" decoding="async">
+              <a href="work/ai-saas/" class="project-visual" data-piece aria-label="Explore the AI SaaS case study">
+                <span class="art-surface"><img src="assets/cover-ai.svg" width="840" height="490" alt="" decoding="async"></span>
               </a>
             </article>
           </div>
@@ -105,10 +107,10 @@
       <div class="tools-window"><div class="tool-belt"><ul class="tool-group"><li>React</li><li>JavaScript</li><li>Tailwind CSS</li><li>Git</li><li>HTML</li><li>CSS</li><li>ClickUp</li><li>Notion</li></ul></div></div>
     </section>
     <section class="about-section wrap" id="about" aria-labelledby="about-heading">
-      <div class="about-portrait" data-enter>
+      <div class="about-portrait" data-scene="portrait">
         <figure><img src="assets/kamran.webp" width="1023" height="1063" loading="lazy" alt="Kamran holding a project plan in his workspace"><figcaption><strong>Kamran Abdullaev</strong><span><i aria-hidden="true"></i> Uzbekistan</span></figcaption></figure>
       </div>
-      <div class="about-copy" data-enter>
+      <div class="about-copy" data-scene="copy">
         <p class="section-label">About me</p>
         <h2 id="about-heading">From the dispatch desk <br>to the codebase.</h2>
         <p>I work with dispatch teams to understand what they need on screen. At IDROCK I turn those needs into a delivery plan. At Veymile I decide what the fleet-tracking product should do first.</p>
@@ -117,26 +119,33 @@
       </div>
     </section>
     <section class="capabilities wrap" aria-labelledby="cap-heading">
-      <div class="section-heading" data-enter><h2 id="cap-heading">What I bring to a project.</h2><p>Work with me on a specific interface, the first version of a product, or the plan that gets it out the door.</p></div>
+      <div class="section-heading" data-scene="copy"><h2 id="cap-heading">What I bring to a project.</h2><p>Work with me on a specific interface, the first version of a product, or the plan that gets it out the door.</p></div>
       <div class="cap-grid">
-        <article class="cap-card" data-enter>
+        <article class="cap-card" data-scene="capability">
           <div class="cap-art interface-art" aria-hidden="true"><div class="mini-browser"><i></i><i></i><i></i><div class="mini-layout"><b></b><span></span><span></span></div></div><div class="mini-phone"><i></i></div></div>
-          <div class="cap-copy"><h3>Front-end engineering</h3><p>Responsive websites and product interfaces built with React, JavaScript and CSS, down to the keyboard and touch interactions.</p></div>
+          <div class="cap-copy" data-piece><h3>Front-end engineering</h3><p>Responsive websites and product interfaces built with React, JavaScript and CSS, down to the keyboard and touch interactions.</p></div>
         </article>
-        <article class="cap-card" data-enter>
+        <article class="cap-card" data-scene="capability">
           <div class="cap-art scope-art" aria-hidden="true"><div class="scope-plane"></div><div class="scope-plane"></div><div class="scope-plane"></div></div>
-          <div class="cap-copy"><h3>Product direction</h3><p>A focused first release. I map the user’s workflow, decide which features matter, and turn those decisions into a roadmap.</p></div>
+          <div class="cap-copy" data-piece><h3>Product direction</h3><p>A focused first release. I map the user’s workflow, decide which features matter, and turn those decisions into a roadmap.</p></div>
         </article>
-        <article class="cap-card" data-enter>
+        <article class="cap-card" data-scene="capability">
           <div class="cap-art delivery-art" aria-hidden="true"><div class="delivery-track"><i></i><i></i><i></i></div><div class="delivery-row"><b></b><span></span></div><div class="delivery-row"><b></b><span></span></div></div>
-          <div class="cap-copy"><h3>Project delivery</h3><p>Clear priorities across design and engineering. I coordinate the team, review the work and guide each release through quality checks.</p></div>
+          <div class="cap-copy" data-piece><h3>Project delivery</h3><p>Clear priorities across design and engineering. I coordinate the team, review the work and guide each release through quality checks.</p></div>
         </article>
       </div>
     </section>
     <section id="contact" class="wrap contact-section" aria-labelledby="contact-heading">
-      <div class="contact-shell">
-        <div class="contact-copy" data-enter><p class="section-label">Get in touch</p><h2 id="contact-heading">What are you <br>working on?</h2><p>A website, a fleet tool, or a first release. Tell me who it’s for and where you could use a hand.</p></div>
-        <form data-enter action="https://t.me/mssProjectManager" method="get"><label for="project-brief">Your project <span>(optional)</span></label><textarea id="project-brief" name="text" maxlength="1200" rows="3" placeholder="I’m looking for help with…"></textarea><button class="button button-primary" type="submit">Continue in Telegram <span aria-hidden="true">↗</span></button><p class="form-note">Review your message in Telegram before sending.</p></form>
+      <div class="contact-shell" data-scene="contact">
+        <div class="contact-copy"><p class="section-label">Get in touch</p><h2 id="contact-heading">What are you <br>working on?</h2><p>A website, a fleet tool, or a first release. Tell me who it’s for and where you could use a hand.</p></div>
+        <form action="https://t.me/mssProjectManager" method="get"><label for="project-brief">Your project <span>(optional)</span></label><textarea id="project-brief" name="text" maxlength="1200" rows="3" placeholder="I’m looking for help with…"></textarea><button class="button button-primary" type="submit">Continue in Telegram <span aria-hidden="true">↗</span></button><p class="form-note">Review your message in Telegram before sending.</p></form>
+        <div class="contact-signal" data-scene="signal" aria-hidden="true">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+            <path d="M-30 100 C80 100 177 8 350 23 S605 99 750 42"/>
+          </svg>
+          <span class="signal-carrier"><i></i></span>
+          <span class="signal-terminal"></span>
+        </div>
       </div>
     </section>
   </main>

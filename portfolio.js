@@ -1,43 +1,141 @@
 (() => {
-  const tabsBar = document.querySelector(".project-tabs");
-  if (tabsBar) {
-    const tabs = Array.from(tabsBar.querySelectorAll("[data-project]"));
-    const panels = Array.from(document.querySelectorAll("[data-panel]"));
+  // Every project remains a regular, linkable article with or without JavaScript.
+  const galleryLinks = Array.from(document.querySelectorAll(".project-tabs a"));
+  const galleryPanels = galleryLinks.map(link => document.getElementById(link.hash.slice(1)));
+  let galleryObserver;
 
-    function selectProject(index, moveFocus = false) {
-      tabs.forEach((tab, i) => {
-        const active = i === index;
-        tab.tabIndex = active ? 0 : -1;
-        tab.setAttribute("aria-selected", String(active));
-        const panel = panels[i];
-        panel.hidden = !active;
-        panel.classList.toggle("switching", active && moveFocus);
-      });
-      if (moveFocus) tabs[index].focus({preventScroll: true});
+  function markProject() {
+    const readingLine = Math.min(innerHeight * .46, 270);
+    let current = 0;
+    for (let i = 1; i < galleryPanels.length; i++) {
+      if (galleryPanels[i].getBoundingClientRect().top > readingLine + 1) break;
+      current = i;
     }
-
-    tabsBar.setAttribute("role", "tablist");
-    tabs.forEach((tab, i) => {
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", panels[i].id);
-      panels[i].setAttribute("role", "tabpanel");
-      panels[i].setAttribute("aria-labelledby", tab.id);
-      tab.addEventListener("click", () => selectProject(i, true));
-      tab.addEventListener("keydown", event => {
-        const target = {
-          ArrowLeft: (i - 1 + tabs.length) % tabs.length,
-          ArrowRight: (i + 1) % tabs.length,
-          Home: 0,
-          End: tabs.length - 1
-        }[event.key];
-        if (target === undefined) return;
-        event.preventDefault();
-        selectProject(target, true);
-      });
+    galleryLinks.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
-    selectProject(0);
-    tabsBar.hidden = false;
   }
+
+  function watchGallery() {
+    galleryObserver?.disconnect();
+    // A narrow band under the sticky navigation catches arrivals from either direction.
+    const line = Math.min(innerHeight * .46, 270);
+    const lowerInset = Math.max(0, innerHeight - line - 2);
+    galleryObserver = new IntersectionObserver(markProject, {
+      rootMargin: '-' + line + 'px 0px -' + lowerInset + 'px 0px'
+    });
+    galleryPanels.forEach(panel => galleryObserver.observe(panel));
+    markProject();
+  }
+  if (galleryLinks.length && "IntersectionObserver" in window) {
+    watchGallery();
+    for (const [i, link] of galleryLinks.entries()) {
+      link.addEventListener("click", event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const target = galleryPanels[i];
+        if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+        if (event.detail === 0) target.focus({preventScroll: true});
+        const inset = parseFloat(getComputedStyle(target).scrollMarginTop);
+        const top = window.scrollY + target.getBoundingClientRect().top - inset;
+        window.scrollTo({top, behavior: enabled ? "smooth" : "instant"});
+      });
+    }
+    window.addEventListener("resize", watchGallery, {passive: true});
+  }
+
+  const scenes = Array.from(document.querySelectorAll("[data-scene]"));
+  const sceneTimers = new Map();
+  const completed = new WeakSet();
+  const artSurfaces = document.querySelectorAll(".art-surface");
+  let sceneObserver;
+  let artObserver;
+
+  function settleScene(scene) {
+    clearTimeout(sceneTimers.get(scene));
+    sceneTimers.delete(scene);
+    scene.dataset.state = "settled";
+    completed.add(scene);
+    sceneObserver?.unobserve(scene);
+  }
+
+  function updateScene(entries) {
+    for (const entry of entries) {
+      const scene = entry.target;
+      if (!enabled || completed.has(scene)) continue;
+      if (!entry.isIntersecting) {
+        if (scene.dataset.state === "playing") settleScene(scene);
+        continue;
+      }
+      if (scene.dataset.state !== "waiting") continue;
+      // Let a visible slice of the illustration enter before its movement starts.
+      if (entry.intersectionRatio < .18 && entry.intersectionRect.height < Math.min(110, innerHeight * .2)) continue;
+      scene.dataset.state = "playing";
+      // The signal's moving tip and terminal glow are the longest entrance.
+      const duration = scene.dataset.scene === "signal" ? 2100 : 1500;
+      sceneTimers.set(scene, setTimeout(() => settleScene(scene), duration));
+    }
+  }
+
+  async function prepareArtwork(surface) {
+    // Each first-party cover has its own ID namespace and appears once per document.
+    // The image supplies the accessible name and the intrinsic size in every state.
+    const image = surface.querySelector("img");
+    try {
+      const response = await fetch(image.src, {mode: "same-origin"});
+      if (!response.ok) return;
+      const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+      if (svg.localName !== "svg") return;
+      svg.removeAttribute("role");
+      svg.removeAttribute("aria-labelledby");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      svg.classList.add("kinetic-art");
+      surface.append(document.importNode(svg, true));
+      surface.setAttribute("data-enhanced", "");
+    } catch {
+      // The static cover stays in place when the enhanced artwork is unavailable.
+    }
+  }
+
+  function watchScenes() {
+    if (!("IntersectionObserver" in window)) return;
+    if (!sceneObserver) {
+      sceneObserver = new IntersectionObserver(updateScene, {threshold: [0, .06, .18]});
+      artObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !enabled) continue;
+          artObserver.unobserve(entry.target);
+          if (entry.target.dataset.requested) continue;
+          entry.target.dataset.requested = "true";
+          prepareArtwork(entry.target);
+        }
+      }, {rootMargin: "650px 0px"});
+    }
+    for (const scene of scenes) {
+      if (completed.has(scene)) continue;
+      scene.dataset.state = "waiting";
+      sceneObserver.observe(scene);
+    }
+    for (const surface of artSurfaces) {
+      if (!surface.dataset.requested) artObserver.observe(surface);
+    }
+  }
+
+  function stopScenes() {
+    sceneObserver?.disconnect();
+    artObserver?.disconnect();
+    for (const scene of scenes) {
+      if (scene.dataset.state === "playing") settleScene(scene);
+      else scene.removeAttribute("data-state");
+    }
+  }
+
+  document.addEventListener("focusin", event => {
+    const scene = event.target.closest("[data-scene]");
+    if (scene) settleScene(scene);
+  });
 
   const system = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -56,7 +154,6 @@
   let heroVisible = true;
   let beltVisible = false;
   let beltPaused = false;
-  let reveals;
 
   try { preference = localStorage.getItem(key); } catch { /* Storage is optional. */ }
 
@@ -143,14 +240,6 @@
       beltVisible = entry.isIntersecting;
       syncBelt();
     }).observe(belt);
-    reveals = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (enabled && entry.isIntersecting) {
-          entry.target.classList.add("just-arrived");
-          reveals.unobserve(entry.target);
-        }
-      }
-    }, {threshold: .12});
   } else { beltVisible = true; }
   function applyMotion() {
     enabled = !system.matches && preference !== "off";
@@ -167,7 +256,7 @@
         window.addEventListener("resize", measureScene, {passive: true});
         measureScene();
       }
-      for (const element of document.querySelectorAll("[data-enter]:not(.just-arrived)")) reveals?.observe(element);
+      watchScenes();
     } else {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measureScene);
@@ -175,7 +264,7 @@
       frame = 0;
       for (const element of [horizon,heroCopy,workFrame]) element?.style.removeProperty("transform");
       heroCopy?.style.removeProperty("opacity");
-      reveals?.disconnect();
+      stopScenes();
     }
   }
   toggle?.addEventListener("click", () => {
